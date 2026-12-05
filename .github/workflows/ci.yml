@@ -74,3 +74,17 @@ jobs:
           name: vm-test-screenshot
           path: vm-test/*.png
           if-no-files-found: ignore
+
+  # The one required status check (the "default" ruleset): every job above
+  # must succeed. A new job joins `needs`, or it gates nothing.
+  ci-success:
+    name: CI Success
+    needs: [lint, linux]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every CI job to succeed
+        run: |
+          for r in ${{ join(needs.*.result, ' ') }}; do
+            [ "$r" = success ] || { echo "a job ended with: $r"; exit 1; }
+          done
