@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# CodeRabbit configuration for fredsystems/airframes-desktop-flake.
+
+language: en-US
+early_access: false
+tone_instructions: >-
+  Direct, technical, specific. Cite file:line, state the violated rule and the
+  fix. No praise, no filler, no restating the diff.
+
+reviews:
+  profile: assertive
+  request_changes_workflow: true
+  high_level_summary: true
+  review_status: true
+  collapse_walkthrough: true
+  poem: false
+  in_progress_fortune: false
+
+  auto_review:
+    enabled: true
+    drafts: false
+
+  path_filters:
+    # Written only by scripts/update.sh (via update.yaml) from the sha256
+    # digests GitHub publishes for each release asset; never hand-edited.
+    # Excluding it means a release-bump PR, which touches nothing else, gets
+    # no review at all.
+    - "!sources.json"
+    # Nix build output, excluded in case a result symlink is ever staged.
+    - "!result"
+    - "!result-*"
+
+  path_instructions:
+    - path: "**/*.nix"
+      instructions: |
+        Must pass `nixfmt`, `statix check`, and `deadnix --fail` (no unused
+        bindings or empty `{ ... }:` patterns, no `with` abuse).
+    - path: ".github/workflows/**"
+      instructions: |
+        - Third-party actions must be pinned by full commit SHA with a
+          version comment (`uses: owner/action@<sha> # vX`).
+        - Least-privilege `permissions:` at workflow and job level.
+        - Never interpolate untrusted `${{ github.event.* }}` values
+          (including `client_payload`) directly into a `run:` step; pass
+          them through `env:`.
+    - path: "scripts/**"
+      instructions: |
+        Shebang must be `#!/usr/bin/env bash`, never a hardcoded interpreter
+        path, and the script should pass `shellcheck`.
+
+  tools:
+    actionlint:
+      enabled: true
+    zizmor:
+      enabled: true
+    gitleaks:
+      enabled: true
+    markdownlint:
+      enabled: true
+    shellcheck:
+      enabled: true
+    yamllint:
+      enabled: true
+
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: >-
+        Conventional Commits format (feat:, fix:, refactor:, docs:, test:,
+        chore:, ci:), concise, imperative.
+
+chat:
+  auto_reply: true
