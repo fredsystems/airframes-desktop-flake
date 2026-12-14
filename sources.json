@@ -1,14 +1,14 @@
 {
-  "version": "0.2.50",
-  "tag": "desktop-v0.2.50",
+  "version": "0.2.51",
+  "tag": "desktop-v0.2.51",
   "sources": {
     "x86_64-linux": {
-      "url": "https://github.com/airframesio/assets/releases/download/desktop-v0.2.50/Airframes_0.2.50_amd64.deb",
-      "hash": "sha256-rEAnPYpvmxx7rnnePD+dMmyeSXKPTKd8GJEnRiqtYMM="
+      "url": "https://github.com/airframesio/assets/releases/download/desktop-v0.2.51/Airframes_0.2.51_amd64.deb",
+      "hash": "sha256-4uEYI8SJMocFvJhOrXddHA0SVyH0QBbfz1Cn30HTg6s="
     },
     "darwin": {
-      "url": "https://github.com/airframesio/assets/releases/download/desktop-v0.2.50/Airframes_universal.app.tar.gz",
-      "hash": "sha256-Hf1Ya5pg0T7sOqwew3T+5Pr9ea1bBqP/sVJtHHaBQBg="
+      "url": "https://github.com/airframesio/assets/releases/download/desktop-v0.2.51/Airframes_universal.app.tar.gz",
+      "hash": "sha256-nFDl4EVB/wQHmkyblTlJxp6wofaXpcJd2j/ZkjWj3bg="
     }
   }
 }
